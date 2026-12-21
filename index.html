@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LINKBELA is a directory of technology, business, and Bangladesh-focused websites.">
+  <meta name="theme-color" content="#f6f7f7">
+  <title>LINKBELA</title>
+  <style>
+    @font-face {
+      font-family: Manrope;
+      src: url("./Manrope-Variable.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 200 800;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #f6f7f7;
+      --surface: #fff;
+      --ink: #181a1c;
+      --muted: #535b63;
+      --line: #d2d6d5;
+      --brand-red: #cf242a;
+      --brand-red-dark: #a91e23;
+      --brand-gray: #818a93;
+      --red-tint: #fae9ea;
+      --gray-tint: #edf0f2;
+      font-family: Manrope, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    h1, h2, p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--brand-red);
+      outline-offset: 4px;
+    }
+
+    .frame {
+      width: min(100% - 80px, 1264px);
+      margin-inline: auto;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .directory {
+      margin-top: clamp(20px, 3vw, 34px);
+      scroll-margin-top: 24px;
+    }
+
+    .directory-header {
+      margin-bottom: clamp(14px, 2.4vw, 25px);
+      padding-bottom: clamp(12px, 2vw, 20px);
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .directory-header h1 {
+      color: var(--brand-red);
+      font-size: clamp(30px, 4.2vw, 46px);
+      font-weight: 750;
+      line-height: 1.1;
+      letter-spacing: 5px;
+    }
+
+    .directory-layout {
+      display: grid;
+      grid-template-columns: 254px minmax(0, 1fr);
+      align-items: start;
+      gap: 30px;
+    }
+
+    .category-nav {
+      padding: 15px 9px 9px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--gray-tint);
+    }
+
+    .category-nav h2 {
+      padding: 4px 12px 13px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .category-nav ul { display: grid; gap: 2px; }
+
+    .category-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      min-height: 41px;
+      padding: 8px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .category-link span:last-child {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .category-link:hover { background: #e2e6ea; }
+    .category-link:focus-visible { outline-offset: -2px; }
+    .category-link[aria-current="true"] {
+      border-color: var(--brand-red);
+      background: var(--brand-red);
+      color: var(--surface);
+    }
+    .category-link[aria-current="true"]:focus-visible { outline-color: var(--surface); }
+    .category-link[aria-current="true"] span:last-child { color: inherit; }
+
+    .group { scroll-margin-top: 24px; }
+    .group:not([hidden]) ~ .group:not([hidden]) { margin-top: 35px; }
+
+    .group-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 15px;
+      padding: 4px 0 11px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .group-header h2 {
+      font-size: clamp(22px, 2.7vw, 28px);
+      font-weight: 750;
+      line-height: 1.2;
+      letter-spacing: -.028em;
+      overflow-wrap: anywhere;
+    }
+
+    .group-count {
+      color: var(--muted);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .site-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .site-list > li { display: flex; min-width: 0; }
+
+    .site-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 76px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .site-link:hover, .site-link:focus-visible {
+      border-color: var(--brand-gray);
+      background: #fffafa;
+      box-shadow: 0 3px 12px #181a1c10;
+    }
+
+    .site-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--tint, var(--gray-tint));
+      color: var(--tone, var(--muted));
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .035em;
+    }
+
+    .group[data-tone="red"] { --tint: var(--red-tint); --tone: var(--brand-red-dark); }
+
+    .site-label { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+    .site-name { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .site-domain { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.3; }
+    .site-arrow { align-self: flex-start; color: var(--brand-red-dark); font-size: 17px; line-height: 1; }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 48px;
+      padding-block: 18px 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer img {
+      display: block;
+      width: 112px;
+      height: auto;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: clamp(16px, 4vw, 60px);
+      bottom: clamp(24px, 11vh, 84px);
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--brand-red);
+      color: var(--surface);
+      box-shadow: 0 4px 12px #181a1c26;
+      font: inherit;
+      font-size: 25px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .back-to-top:hover { background: var(--brand-red-dark); }
+
+    @media (max-width: 1100px) {
+      .site-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .frame { width: calc(100% - 48px); }
+
+      .directory-layout { grid-template-columns: minmax(0, 1fr); gap: 21px; }
+
+      .category-nav { padding: 11px 11px 9px; }
+
+      .category-nav h2 { padding: 2px 3px 6px; }
+      .category-nav ul {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-block: 3px 5px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--brand-gray) transparent;
+      }
+
+      .category-nav ul > li {
+        flex: 0 0 auto;
+        max-width: 100%;
+      }
+
+      .category-link {
+        height: 100%;
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .frame { width: calc(100% - 32px); }
+      .site-list { grid-template-columns: minmax(0, 1fr); }
+      .site-link { min-height: 66px; }
+      .back-to-top { bottom: max(16px, env(safe-area-inset-bottom)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <section class="directory" id="directory" aria-labelledby="directory-title" tabindex="-1">
+      <header class="directory-header">
+        <h1 id="directory-title">LINKBELA</h1>
+      </header>
+
+      <div class="directory-layout">
+        <nav class="category-nav" aria-labelledby="category-title">
+          <h2 id="category-title">Categories</h2>
+          <ul>
+            <li><a class="category-link" href="#directory"><span>All categories</span><span>113</span></a></li>
+            <li><a class="category-link" href="#category-bangladesh-newspaper"><span>Bangladesh Newspaper</span><span>22</span></a></li>
+            <li><a class="category-link" href="#category-entrepreneurship-business-news"><span>Entrepreneurship &amp; Business News</span><span>10</span></a></li>
+            <li><a class="category-link" href="#category-startup-business-ideas"><span>Startup &amp; Business Ideas</span><span>8</span></a></li>
+            <li><a class="category-link" href="#category-business-strategy-leadership-management"><span>Business Strategy, Leadership &amp; Management</span><span>6</span></a></li>
+            <li><a class="category-link" href="#category-saas-technology-entrepreneurship"><span>SaaS &amp; Technology Entrepreneurship</span><span>6</span></a></li>
+            <li><a class="category-link" href="#category-bangladesh-business-entrepreneurship"><span>Bangladesh Business &amp; Entrepreneurship</span><span>8</span></a></li>
+            <li><a class="category-link" href="#category-technology-news"><span>Technology News</span><span>11</span></a></li>
+            <li><a class="category-link" href="#category-artificial-intelligence-ai-automation"><span>Artificial Intelligence (AI) &amp; Automation</span><span>8</span></a></li>
+            <li><a class="category-link" href="#category-software-web-development"><span>Software &amp; Web Development</span><span>9</span></a></li>
+            <li><a class="category-link" href="#category-cybersecurity"><span>Cybersecurity</span><span>6</span></a></li>
+            <li><a class="category-link" href="#category-digital-marketing-seo"><span>Digital Marketing &amp; SEO</span><span>10</span></a></li>
+            <li><a class="category-link" href="#category-bangladesh-technology-news"><span>Bangladesh Technology News</span><span>5</span></a></li>
+            <li><a class="category-link" href="#category-news-aggregator-monitoring-tools"><span>News Aggregator &amp; Monitoring Tools</span><span>4</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="listing">
+          <p class="visually-hidden" id="result-status" role="status"></p>
+          <p id="new-context-note" hidden>Website links open in a new tab or window.</p>
+          <section class="group" id="category-entrepreneurship-business-news" data-tone="red" aria-labelledby="category-entrepreneurship-business-news-title">
+            <div class="group-header">
+              <h2 id="category-entrepreneurship-business-news-title">Entrepreneurship &amp; Business News</h2>
+              <p class="group-count">10 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://www.entrepreneur.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">EN</span>
+                  <span class="site-label"><span class="site-name">Entrepreneur</span><span class="site-domain">entrepreneur.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.inc.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">IN</span>
+                  <span class="site-label"><span class="site-name">Inc.</span><span class="site-domain">inc.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.forbes.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">FO</span>
+                  <span class="site-label"><span class="site-name">Forbes</span><span class="site-domain">forbes.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.fastcompany.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">FC</span>
+                  <span class="site-label"><span class="site-name">Fast Company</span><span class="site-domain">fastcompany.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://hbr.org/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">HB</span>
+                  <span class="site-label"><span class="site-name">Harvard Business Review</span><span class="site-domain">hbr.org</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.businessinsider.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">BI</span>
+                  <span class="site-label"><span class="site-name">Business Insider</span><span class="site-domain">businessinsider.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://fortune.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">FO</span>
+                  <span class="site-label"><span class="site-name">Fortune</span><span class="site-domain">fortune.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.bloomberg.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">BL</span>
+                  <span class="site-label"><span class="site-name">Bloomberg</span><span class="site-domain">bloomberg.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.cnbc.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">CN</span>
+                  <span class="site-label"><span class="site-name">CNBC</span><span class="site-domain">cnbc.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.ft.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">FT</span>
+                  <span class="site-label"><span class="site-name">Financial Times</span><span class="site-domain">ft.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-startup-business-ideas" data-tone="red" aria-labelledby="category-startup-business-ideas-title">
+            <div class="group-header">
+              <h2 id="category-startup-business-ideas-title">Startup &amp; Business Ideas</h2>
+              <p class="group-count">8 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://www.starterstory.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SS</span>
+                  <span class="site-label"><span class="site-name">Starter Story</span><span class="site-domain">starterstory.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.indiehackers.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">IH</span>
+                  <span class="site-label"><span class="site-name">Indie Hackers</span><span class="site-domain">indiehackers.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.ycombinator.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">YC</span>
+                  <span class="site-label"><span class="site-name">Y Combinator</span><span class="site-domain">ycombinator.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.producthunt.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">PH</span>
+                  <span class="site-label"><span class="site-name">Product Hunt</span><span class="site-domain">producthunt.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.crunchbase.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">CR</span>
+                  <span class="site-label"><span class="site-name">Crunchbase</span><span class="site-domain">crunchbase.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.failory.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">FA</span>
+                  <span class="site-label"><span class="site-name">Failory</span><span class="site-domain">failory.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://springwise.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SP</span>
+                  <span class="site-label"><span class="site-name">Springwise</span><span class="site-domain">springwise.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://sifted.eu/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SI</span>
+                  <span class="site-label"><span class="site-name">Sifted</span><span class="site-domain">sifted.eu</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-business-strategy-leadership-management" data-tone="red" aria-labelledby="category-business-strategy-leadership-management-title">
+            <div class="group-header">
+              <h2 id="category-business-strategy-leadership-management-title">Business Strategy, Leadership &amp; Management</h2>
+              <p class="group-count">6 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://www.mckinsey.com/featured-insights" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">MK</span>
+                  <span class="site-label"><span class="site-name">McKinsey Insights</span><span class="site-domain">mckinsey.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.bcg.com/publications" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">BI</span>
+                  <span class="site-label"><span class="site-name">BCG Insights</span><span class="site-domain">bcg.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.deloitte.com/insights" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">DI</span>
+                  <span class="site-label"><span class="site-name">Deloitte Insights</span><span class="site-domain">deloitte.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://sloanreview.mit.edu/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">MS</span>
+                  <span class="site-label"><span class="site-name">MIT Sloan Management Review</span><span class="site-domain">sloanreview.mit.edu</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.strategy-business.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SB</span>
+                  <span class="site-label"><span class="site-name">Strategy+Business</span><span class="site-domain">strategy-business.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.gartner.com/en/insights" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">GA</span>
+                  <span class="site-label"><span class="site-name">Gartner</span><span class="site-domain">gartner.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-saas-technology-entrepreneurship" data-tone="red" aria-labelledby="category-saas-technology-entrepreneurship-title">
+            <div class="group-header">
+              <h2 id="category-saas-technology-entrepreneurship-title">SaaS &amp; Technology Entrepreneurship</h2>
+              <p class="group-count">6 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://www.saastr.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SS</span>
+                  <span class="site-label"><span class="site-name">SaaStr</span><span class="site-domain">saastr.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://microconf.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">MC</span>
+                  <span class="site-label"><span class="site-name">MicroConf</span><span class="site-domain">microconf.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://review.firstround.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">FR</span>
+                  <span class="site-label"><span class="site-name">First Round Review</span><span class="site-domain">review.firstround.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.lennysnewsletter.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">LS</span>
+                  <span class="site-label"><span class="site-name">Lenny&#39;s Newsletter</span><span class="site-domain">lennysnewsletter.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://a16z.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">AH</span>
+                  <span class="site-label"><span class="site-name">Andreessen Horowitz (a16z)</span><span class="site-domain">a16z.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.sequoiacap.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SC</span>
+                  <span class="site-label"><span class="site-name">Sequoia Capital</span><span class="site-domain">sequoiacap.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-bangladesh-business-entrepreneurship" data-tone="red" aria-labelledby="category-bangladesh-business-entrepreneurship-title">
+            <div class="group-header">
+              <h2 id="category-bangladesh-business-entrepreneurship-title">Bangladesh Business &amp; Entrepreneurship</h2>
+              <p class="group-count">8 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://futurestartup.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">FS</span>
+                  <span class="site-label"><span class="site-name">Future Startup</span><span class="site-domain">futurestartup.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.tbsnews.net/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TB</span>
+                  <span class="site-label"><span class="site-name">The Business Standard</span><span class="site-domain">tbsnews.net</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://bonikbarta.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">BB</span>
+                  <span class="site-label"><span class="site-name">Bonik Barta</span><span class="site-domain">bonikbarta.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://thefinancialexpress.com.bd/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TF</span>
+                  <span class="site-label"><span class="site-name">The Financial Express</span><span class="site-domain">thefinancialexpress.com.bd</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.thedailystar.net/business" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TD</span>
+                  <span class="site-label"><span class="site-name">The Daily Star Business</span><span class="site-domain">thedailystar.net</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.startupbangladesh.vc/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SB</span>
+                  <span class="site-label"><span class="site-name">Startup Bangladesh</span><span class="site-domain">startupbangladesh.vc</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://smef.gov.bd/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SF</span>
+                  <span class="site-label"><span class="site-name">SME Foundation</span><span class="site-domain">smef.gov.bd</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://basis.org.bd/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">BA</span>
+                  <span class="site-label"><span class="site-name">BASIS</span><span class="site-domain">basis.org.bd</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-technology-news" aria-labelledby="category-technology-news-title">
+            <div class="group-header">
+              <h2 id="category-technology-news-title">Technology News</h2>
+              <p class="group-count">11 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://techcrunch.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TC</span>
+                  <span class="site-label"><span class="site-name">TechCrunch</span><span class="site-domain">techcrunch.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.theverge.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TV</span>
+                  <span class="site-label"><span class="site-name">The Verge</span><span class="site-domain">theverge.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.wired.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">WI</span>
+                  <span class="site-label"><span class="site-name">WIRED</span><span class="site-domain">wired.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://arstechnica.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">AT</span>
+                  <span class="site-label"><span class="site-name">Ars Technica</span><span class="site-domain">arstechnica.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.engadget.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">EN</span>
+                  <span class="site-label"><span class="site-name">Engadget</span><span class="site-domain">engadget.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.zdnet.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">ZD</span>
+                  <span class="site-label"><span class="site-name">ZDNET</span><span class="site-domain">zdnet.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.technologyreview.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">MT</span>
+                  <span class="site-label"><span class="site-name">MIT Technology Review</span><span class="site-domain">technologyreview.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://venturebeat.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">VB</span>
+                  <span class="site-label"><span class="site-name">VentureBeat</span><span class="site-domain">venturebeat.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.reuters.com/technology/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">RT</span>
+                  <span class="site-label"><span class="site-name">Reuters Technology</span><span class="site-domain">reuters.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.techradar.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TR</span>
+                  <span class="site-label"><span class="site-name">TechRadar</span><span class="site-domain">techradar.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.techmeme.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TE</span>
+                  <span class="site-label"><span class="site-name">Techmeme</span><span class="site-domain">techmeme.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-artificial-intelligence-ai-automation" aria-labelledby="category-artificial-intelligence-ai-automation-title">
+            <div class="group-header">
+              <h2 id="category-artificial-intelligence-ai-automation-title">Artificial Intelligence (AI) &amp; Automation</h2>
+              <p class="group-count">8 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://openai.com/news/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">OA</span>
+                  <span class="site-label"><span class="site-name">OpenAI News</span><span class="site-domain">openai.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://deepmind.google/discover/blog/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">GD</span>
+                  <span class="site-label"><span class="site-name">Google DeepMind</span><span class="site-domain">deepmind.google</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.anthropic.com/news" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">AN</span>
+                  <span class="site-label"><span class="site-name">Anthropic News</span><span class="site-domain">anthropic.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://huggingface.co/blog" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">HF</span>
+                  <span class="site-label"><span class="site-name">Hugging Face Blog</span><span class="site-domain">huggingface.co</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://the-decoder.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TD</span>
+                  <span class="site-label"><span class="site-name">The Decoder</span><span class="site-domain">the-decoder.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.artificialintelligence-news.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">AN</span>
+                  <span class="site-label"><span class="site-name">AI News</span><span class="site-domain">artificialintelligence-news.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.therundown.ai/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TR</span>
+                  <span class="site-label"><span class="site-name">The Rundown AI</span><span class="site-domain">therundown.ai</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://theresanaiforthat.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TS</span>
+                  <span class="site-label"><span class="site-name">There&#39;s An AI For That</span><span class="site-domain">theresanaiforthat.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-software-web-development" aria-labelledby="category-software-web-development-title">
+            <div class="group-header">
+              <h2 id="category-software-web-development-title">Software &amp; Web Development</h2>
+              <p class="group-count">9 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://news.ycombinator.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">HN</span>
+                  <span class="site-label"><span class="site-name">Hacker News</span><span class="site-domain">news.ycombinator.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://dev.to/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">DC</span>
+                  <span class="site-label"><span class="site-name">DEV Community</span><span class="site-domain">dev.to</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.infoq.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">IQ</span>
+                  <span class="site-label"><span class="site-name">InfoQ</span><span class="site-domain">infoq.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://github.blog/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">GH</span>
+                  <span class="site-label"><span class="site-name">GitHub Blog</span><span class="site-domain">github.blog</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.smashingmagazine.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SM</span>
+                  <span class="site-label"><span class="site-name">Smashing Magazine</span><span class="site-domain">smashingmagazine.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://nextjs.org/blog" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">NJ</span>
+                  <span class="site-label"><span class="site-name">Next.js Blog</span><span class="site-domain">nextjs.org</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://laravel-news.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">LN</span>
+                  <span class="site-label"><span class="site-name">Laravel News</span><span class="site-domain">laravel-news.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://wordpress.org/news/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">WP</span>
+                  <span class="site-label"><span class="site-name">WordPress News</span><span class="site-domain">wordpress.org</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://stackoverflow.blog/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SO</span>
+                  <span class="site-label"><span class="site-name">Stack Overflow Blog</span><span class="site-domain">stackoverflow.blog</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-cybersecurity" aria-labelledby="category-cybersecurity-title">
+            <div class="group-header">
+              <h2 id="category-cybersecurity-title">Cybersecurity</h2>
+              <p class="group-count">6 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TH</span>
+                  <span class="site-label"><span class="site-name">The Hacker News</span><span class="site-domain">thehackernews.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.bleepingcomputer.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">BC</span>
+                  <span class="site-label"><span class="site-name">BleepingComputer</span><span class="site-domain">bleepingcomputer.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://krebsonsecurity.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">KO</span>
+                  <span class="site-label"><span class="site-name">Krebs on Security</span><span class="site-domain">krebsonsecurity.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.darkreading.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">DR</span>
+                  <span class="site-label"><span class="site-name">Dark Reading</span><span class="site-domain">darkreading.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.cisa.gov/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">CI</span>
+                  <span class="site-label"><span class="site-name">CISA</span><span class="site-domain">cisa.gov</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.cirt.gov.bd/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">BE</span>
+                  <span class="site-label"><span class="site-name">BGD e-GOV CIRT</span><span class="site-domain">cirt.gov.bd</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-digital-marketing-seo" aria-labelledby="category-digital-marketing-seo-title">
+            <div class="group-header">
+              <h2 id="category-digital-marketing-seo-title">Digital Marketing &amp; SEO</h2>
+              <p class="group-count">10 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://www.searchenginejournal.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SE</span>
+                  <span class="site-label"><span class="site-name">Search Engine Journal</span><span class="site-domain">searchenginejournal.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://searchengineland.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SE</span>
+                  <span class="site-label"><span class="site-name">Search Engine Land</span><span class="site-domain">searchengineland.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.socialmediatoday.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SM</span>
+                  <span class="site-label"><span class="site-name">Social Media Today</span><span class="site-domain">socialmediatoday.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://blog.hubspot.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">HS</span>
+                  <span class="site-label"><span class="site-name">HubSpot Blog</span><span class="site-domain">blog.hubspot.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.semrush.com/blog/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SB</span>
+                  <span class="site-label"><span class="site-name">Semrush Blog</span><span class="site-domain">semrush.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://developers.google.com/search/blog" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">GS</span>
+                  <span class="site-label"><span class="site-name">Google Search Central</span><span class="site-domain">developers.google.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://about.fb.com/news/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">MN</span>
+                  <span class="site-label"><span class="site-name">Meta Newsroom</span><span class="site-domain">about.fb.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.socialmediaexaminer.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SM</span>
+                  <span class="site-label"><span class="site-name">Social Media Examiner</span><span class="site-domain">socialmediaexaminer.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TW</span>
+                  <span class="site-label"><span class="site-name">Think with Google</span><span class="site-domain">thinkwithgoogle.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://growthhackers.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">GH</span>
+                  <span class="site-label"><span class="site-name">GrowthHackers</span><span class="site-domain">growthhackers.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-bangladesh-technology-news" aria-labelledby="category-bangladesh-technology-news-title">
+            <div class="group-header">
+              <h2 id="category-bangladesh-technology-news-title">Bangladesh Technology News</h2>
+              <p class="group-count">5 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://www.prothomalo.com/technology" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">PA</span>
+                  <span class="site-label"><span class="site-name">Prothom Alo Technology</span><span class="site-domain">prothomalo.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.thedailystar.net/tech-startup" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TD</span>
+                  <span class="site-label"><span class="site-name">The Daily Star Tech &amp; Startup</span><span class="site-domain">thedailystar.net</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.cnewsvoice.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">CV</span>
+                  <span class="site-label"><span class="site-name">CNewsVoice</span><span class="site-domain">cnewsvoice.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://techshohor.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TS</span>
+                  <span class="site-label"><span class="site-name">TechShohor</span><span class="site-domain">techshohor.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.techtunes.io/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">TE</span>
+                  <span class="site-label"><span class="site-name">Techtunes</span><span class="site-domain">techtunes.io</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-bangladesh-newspaper" aria-labelledby="category-bangladesh-newspaper-title">
+            <div class="group-header">
+              <h2 id="category-bangladesh-newspaper-title">Bangladesh Newspaper</h2>
+              <p class="group-count">22 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://weeklysonarbangla.net/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SB</span>
+                  <span class="site-label"><span class="site-name">Weekly Sonar Bangla</span><span class="site-domain">weeklysonarbangla.net</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://dailysangram.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SG</span>
+                  <span class="site-label"><span class="site-name">Daily Sangram</span><span class="site-domain">dailysangram.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.dailyamardesh.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">AD</span>
+                  <span class="site-label"><span class="site-name">Amar Desh</span><span class="site-domain">dailyamardesh.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://dailynayadiganta.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">ND</span>
+                  <span class="site-label"><span class="site-name">Naya Diganta</span><span class="site-domain">dailynayadiganta.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.prothomalo.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">PA</span>
+                  <span class="site-label"><span class="site-name">Prothom Alo</span><span class="site-domain">prothomalo.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.bd-pratidin.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">BP</span>
+                  <span class="site-label"><span class="site-name">Bangladesh Pratidin</span><span class="site-domain">bd-pratidin.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.kalerkantho.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">KK</span>
+                  <span class="site-label"><span class="site-name">Kaler Kantho</span><span class="site-domain">kalerkantho.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.ittefaq.com.bd/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">IT</span>
+                  <span class="site-label"><span class="site-name">The Daily Ittefaq</span><span class="site-domain">ittefaq.com.bd</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.jugantor.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">JU</span>
+                  <span class="site-label"><span class="site-name">Jugantor</span><span class="site-domain">jugantor.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.kalbela.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">KA</span>
+                  <span class="site-label"><span class="site-name">Kalbela</span><span class="site-domain">kalbela.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.mzamin.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">MZ</span>
+                  <span class="site-label"><span class="site-name">Manab Zamin</span><span class="site-domain">mzamin.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://samakal.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SA</span>
+                  <span class="site-label"><span class="site-name">Samakal</span><span class="site-domain">samakal.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.dainikamadershomoy.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">AS</span>
+                  <span class="site-label"><span class="site-name">Amader Shomoy</span><span class="site-domain">dainikamadershomoy.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.dailyjanakantha.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">JA</span>
+                  <span class="site-label"><span class="site-name">Janakantha</span><span class="site-domain">dailyjanakantha.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.ajkerpatrika.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">AP</span>
+                  <span class="site-label"><span class="site-name">Ajker Patrika</span><span class="site-domain">ajkerpatrika.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://dailyinqilab.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">DI</span>
+                  <span class="site-label"><span class="site-name">Daily Inqilab</span><span class="site-domain">dailyinqilab.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.thedailystar.net/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">DS</span>
+                  <span class="site-label"><span class="site-name">The Daily Star</span><span class="site-domain">thedailystar.net</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.dhakatribune.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">DT</span>
+                  <span class="site-label"><span class="site-name">Dhaka Tribune</span><span class="site-domain">dhakatribune.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.tbsnews.net/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">BS</span>
+                  <span class="site-label"><span class="site-name">The Business Standard</span><span class="site-domain">tbsnews.net</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://thefinancialexpress.com.bd/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">FE</span>
+                  <span class="site-label"><span class="site-name">The Financial Express</span><span class="site-domain">thefinancialexpress.com.bd</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.newagebd.net/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">NA</span>
+                  <span class="site-label"><span class="site-name">New Age</span><span class="site-domain">newagebd.net</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.daily-sun.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">SU</span>
+                  <span class="site-label"><span class="site-name">Daily Sun</span><span class="site-domain">daily-sun.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+          <section class="group" id="category-news-aggregator-monitoring-tools" aria-labelledby="category-news-aggregator-monitoring-tools-title">
+            <div class="group-header">
+              <h2 id="category-news-aggregator-monitoring-tools-title">News Aggregator &amp; Monitoring Tools</h2>
+              <p class="group-count">4 websites</p>
+            </div>
+            <ul class="site-list">
+              <li>
+                <a class="site-link" href="https://feedly.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">FE</span>
+                  <span class="site-label"><span class="site-name">Feedly</span><span class="site-domain">feedly.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.inoreader.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">IN</span>
+                  <span class="site-label"><span class="site-name">Inoreader</span><span class="site-domain">inoreader.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://news.google.com/" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">GN</span>
+                  <span class="site-label"><span class="site-name">Google News</span><span class="site-domain">news.google.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+              <li>
+                <a class="site-link" href="https://www.google.com/alerts" target="_blank" rel="noopener noreferrer" aria-describedby="new-context-note">
+                  <span class="site-mark" aria-hidden="true">GA</span>
+                  <span class="site-label"><span class="site-name">Google Alerts</span><span class="site-domain">google.com</span></span>
+                  <span class="site-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="frame footer">
+    <span>Powered by</span>
+    <img src="techbela_horizontal_logo.png" alt="Techbela Solutions Ltd." width="1039" height="281">
+  </footer>
+
+  <button class="back-to-top" type="button" aria-label="Back to top" hidden>
+    <span aria-hidden="true">&#8593;</span>
+  </button>
+
+  <script>
+    const directory = document.querySelector("#directory");
+    const categoryLinks = [...document.querySelectorAll(".category-link")];
+    const status = document.querySelector("#result-status");
+    const backToTop = document.querySelector(".back-to-top");
+    const groups = [...document.querySelectorAll(".group")].map(section => ({
+      section,
+      title: section.querySelector("h2").textContent,
+      count: section.querySelectorAll(".site-link").length
+    }));
+
+    function updateDirectory() {
+      const activeGroup = groups.find(({ section }) => location.hash === "#" + section.id);
+      let total = 0;
+
+      for (const group of groups) {
+        group.section.hidden = Boolean(activeGroup && activeGroup !== group);
+        if (!group.section.hidden) total += group.count;
+      }
+
+      const activeHref = activeGroup ? "#" + activeGroup.section.id : "#directory";
+      for (const link of categoryLinks) {
+        if (link.getAttribute("href") === activeHref) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      }
+
+      status.textContent = total + (total === 1 ? " website" : " websites") +
+        (activeGroup ? " in " + activeGroup.title : "") + ".";
+      updateBackToTop();
+    }
+
+    for (const link of categoryLinks) {
+      link.addEventListener("focus", () => {
+        if (link.matches(":focus-visible")) {
+          link.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+      });
+
+      link.addEventListener("click", event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const href = link.getAttribute("href");
+        const directoryAboveViewport = directory.getBoundingClientRect().top < 0;
+        if (location.hash !== href) history.pushState(null, "", href);
+        updateDirectory();
+        if (directoryAboveViewport) directory.scrollIntoView();
+      });
+    }
+
+    function updateBackToTop() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const threshold = Math.max(1, Math.min(240, scrollableHeight / 2));
+      backToTop.hidden = window.scrollY < threshold;
+    }
+
+    backToTop.addEventListener("click", () => {
+      directory.focus({ preventScroll: true });
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+    });
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    window.addEventListener("resize", updateBackToTop);
+    window.addEventListener("hashchange", updateDirectory);
+    window.addEventListener("popstate", updateDirectory);
+    updateDirectory();
+  </script>
+</body>
+</html>
